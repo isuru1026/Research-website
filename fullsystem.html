@@ -1,0 +1,1540 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Comprehensive Endpoint Security System - Research Project</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #e74c3c;
+      --accent-color: #3498db;
+      --success-color: #27ae60;
+      --heading-color: #2c3e50;
+      --default-color: #444444;
+      --surface-color: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--default-color);
+      background: #fff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--heading-color);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: var(--secondary-color);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      transition: all 0.5s;
+      z-index: 997;
+      padding: 20px 0;
+      box-shadow: 0px 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header .logo h1 {
+      font-size: 28px;
+      margin: 0;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .header .logo span {
+      color: var(--secondary-color);
+    }
+
+    .navmenu {
+      padding: 0;
+      z-index: 9997;
+    }
+
+    .navmenu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .navmenu a {
+      color: rgba(255, 255, 255, 0.9);
+      padding: 18px 15px;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .navmenu a:hover,
+    .navmenu .active {
+      color: var(--secondary-color);
+    }
+
+    .navmenu .dropdown {
+      position: relative;
+    }
+
+    .navmenu .dropdown ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.15);
+      padding: 10px 0;
+      border-radius: 8px;
+      min-width: 220px;
+      flex-direction: column;
+    }
+
+    .navmenu .dropdown:hover > ul {
+      display: block;
+    }
+
+    .navmenu .dropdown ul a {
+      padding: 12px 20px;
+      color: var(--default-color);
+      font-size: 14px;
+    }
+
+    .navmenu .dropdown ul a:hover {
+      background: var(--surface-color);
+      color: var(--secondary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(44, 62, 80, 0.95) 0%, rgba(231, 76, 60, 0.9) 100%), 
+                  url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1600') center center;
+      background-size: cover;
+      background-attachment: fixed;
+      padding: 160px 0 80px 0;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 73, 94, 0.85) 100%);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px 0;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 60px;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero h1 span {
+      color: var(--secondary-color);
+    }
+
+    .hero .student-info {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 15px 25px;
+      border-radius: 10px;
+      border-left: 4px solid var(--secondary-color);
+      margin-bottom: 30px;
+    }
+
+    .hero .student-info p {
+      color: #fff;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    .btn-get-started {
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 1px;
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 50px;
+      transition: 0.5s;
+      margin: 10px 10px 0 0;
+      color: #fff;
+      background: var(--secondary-color);
+      box-shadow: 0 8px 28px rgba(231, 76, 60, 0.3);
+    }
+
+    .btn-get-started:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(231, 76, 60, 0.4);
+    }
+
+    .btn-secondary {
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 1px;
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 50px;
+      transition: 0.5s;
+      margin: 10px 10px 0 0;
+      color: #fff;
+      background: transparent;
+      border: 2px solid #fff;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      color: var(--primary-color);
+    }
+
+    .hero-img img {
+      width: 100%;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .section-title {
+      text-align: center;
+      padding-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2::before {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 120px;
+      height: 1px;
+      background: #ddd;
+      bottom: 1px;
+      left: calc(50% - 60px);
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 40px;
+      height: 4px;
+      background: var(--secondary-color);
+      bottom: 0;
+      left: calc(50% - 20px);
+    }
+
+    .section-title p {
+      margin-bottom: 0;
+      font-size: 16px;
+      color: #666;
+    }
+
+    .light-background {
+      background-color: #f8f9fa;
+    }
+
+    .dark-background {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: #fff;
+    }
+
+    /* Stats */
+    .stats {
+      padding: 60px 0;
+      background: linear-gradient(135deg, var(--secondary-color) 0%, #c0392b 100%);
+    }
+
+    .stats .stat-item {
+      text-align: center;
+      color: #fff;
+    }
+
+    .stats .stat-item i {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .stats .stat-item h3 {
+      font-size: 48px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .stats .stat-item p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s;
+      height: 100%;
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card i {
+      font-size: 48px;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-card h4 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: var(--heading-color);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--default-color);
+      line-height: 1.8;
+    }
+
+    /* Problem/Solution Cards */
+    .problem-solution-card {
+      background: #fff;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      height: 100%;
+    }
+
+    .problem-card {
+      border-left: 5px solid var(--secondary-color);
+    }
+
+    .solution-card {
+      border-left: 5px solid var(--success-color);
+    }
+
+    .problem-solution-card h4 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .problem-solution-card h4 i {
+      margin-right: 15px;
+      font-size: 32px;
+    }
+
+    .problem-card h4 {
+      color: var(--secondary-color);
+    }
+
+    .solution-card h4 {
+      color: var(--success-color);
+    }
+
+    .problem-solution-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .problem-solution-card li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: start;
+    }
+
+    .problem-solution-card li:last-child {
+      border-bottom: none;
+    }
+
+    .problem-solution-card li i {
+      margin-right: 12px;
+      font-size: 20px;
+      margin-top: 3px;
+    }
+
+    .problem-card li i {
+      color: var(--secondary-color);
+    }
+
+    .solution-card li i {
+      color: var(--success-color);
+    }
+
+    /* Methodology */
+    .methodology-flow {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .flow-step {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .flow-step:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+    }
+
+    .flow-step i {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    /* Technology Stack */
+    .tech-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .tech-card i {
+      font-size: 56px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .tech-python i { color: #3776ab; }
+    .tech-flask i { color: #000; }
+    .tech-ml i { color: #ff6f00; }
+    .tech-dataset i { color: #4285f4; }
+
+    /* Results */
+    .results-card {
+      background: linear-gradient(135deg, var(--success-color) 0%, #229954 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(39, 174, 96, 0.3);
+    }
+
+    .results-card h3 {
+      font-size: 72px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .results-card p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    /* Contact */
+    .contact .info-item {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+      transition: all 0.3s;
+    }
+
+    .contact .info-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact .info-item i {
+      font-size: 32px;
+      color: var(--secondary-color);
+      float: left;
+      width: 56px;
+      height: 56px;
+      background: #fff3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .contact .info-item h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .contact .php-email-form {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact .php-email-form input,
+    .contact .php-email-form textarea {
+      border-radius: 8px;
+      box-shadow: none;
+      font-size: 14px;
+      border: 1px solid #ddd;
+    }
+
+    .contact .php-email-form input:focus,
+    .contact .php-email-form textarea:focus {
+      border-color: var(--secondary-color);
+    }
+
+    .contact .php-email-form button[type=submit] {
+      background: var(--secondary-color);
+      border: 0;
+      padding: 12px 40px;
+      color: #fff;
+      transition: 0.4s;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .contact .php-email-form button[type=submit]:hover {
+      background: #c0392b;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2c3e50;
+      padding: 30px 0;
+      color: rgba(255, 255, 255, 0.8);
+      border-top: 3px solid var(--secondary-color);
+    }
+
+    .footer .copyright {
+      text-align: center;
+    }
+
+    .footer .credits {
+      padding-top: 5px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer .credits a {
+      color: var(--secondary-color);
+    }
+
+    /* Scroll Top */
+    .scroll-top {
+      position: fixed;
+      visibility: hidden;
+      opacity: 0;
+      right: 15px;
+      bottom: 15px;
+      z-index: 996;
+      background: var(--secondary-color);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-top i {
+      font-size: 24px;
+      color: #fff;
+      line-height: 0;
+    }
+
+    .scroll-top:hover {
+      background: #c0392b;
+      transform: translateY(-5px);
+    }
+
+    .scroll-top.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Mobile Navigation */
+    .mobile-nav-toggle {
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      display: none;
+      line-height: 0;
+      transition: 0.5s;
+    }
+
+    @media (max-width: 1199px) {
+      .mobile-nav-toggle {
+        display: block;
+      }
+
+      .navmenu {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        transition: 0.3s;
+        z-index: 999;
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      .navmenu.mobile-nav-active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .navmenu ul {
+        position: absolute;
+        inset: 0 0 0 auto;
+        background: #2c3e50;
+        width: 300px;
+        padding: 50px 0;
+        flex-direction: column;
+        overflow-y: auto;
+        transition: 0.3s;
+        transform: translateX(100%);
+      }
+
+      .navmenu.mobile-nav-active ul {
+        transform: translateX(0);
+      }
+
+      .navmenu .dropdown ul {
+        position: static;
+        display: none;
+        background: rgba(0, 0, 0, 0.2);
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .navmenu .dropdown.dropdown-active > ul {
+        display: block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+        line-height: 42px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .stats .stat-item h3 {
+        font-size: 36px;
+      }
+
+      .results-card h3 {
+        font-size: 48px;
+      }
+    }
+
+    /* Supervisor Card */
+    .supervisor-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .supervisor-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .supervisor-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 5px solid var(--secondary-color);
+    }
+
+    .supervisor-card h4 {
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .supervisor-card .role {
+      color: var(--secondary-color);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="#hero" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename"><span>ENDPOINT</span> SECURITY</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li class="dropdown">
+            <a href="#"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="#introduction">Introduction</a></li>
+              <li><a href="#problem">Problem & Gap</a></li>
+              <li><a href="#objectives">Objectives</a></li>
+              <li><a href="#methodology">Methodology</a></li>
+              <li><a href="#results">Results</a></li>
+            </ul>
+          </li>
+          <li><a href="#technologies">Technologies</a></li>
+          <li><a href="#demo">Product UI</a></li>
+          <li><a href="#commercialization">Business Plan</a></li>
+          <li><a href="#documents"><i class="bi bi-file-earmark-text me-1"></i>Documentation</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <h1><span>Comprehensive</span> Endpoint Security System</h1>
+            <div class="student-info">
+              <p><i class="bi bi-person-badge me-2"></i><strong>Student:</strong> Kumara K.S</p>
+              <p><i class="bi bi-credit-card me-2"></i><strong>ID:</strong> IT20623722 | 24-25J-336</p>
+              <p><i class="bi bi-mortarboard me-2"></i><strong>Program:</strong> BSc (Hons) in Information Technology - Cybersecurity</p>
+            </div>
+            <p>A behavior-based malware detection system using machine learning to provide accurate and real-time classification of malware at the endpoint level with 99.32% accuracy.</p>
+            <div class="d-flex flex-wrap">
+              <a href="#introduction" class="btn-get-started">Explore Research</a>
+              <a href="#demo" class="btn-secondary">View Demo</a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2 hero-img">
+            <img src="endpoint-security.jpg" class="img-fluid" alt="Endpoint Security">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item">
+              <i class="bi bi-shield-check"></i>
+              <h3>99.32%</h3>
+              <p>Detection Accuracy</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item">
+              <i class="bi bi-lightning-charge"></i>
+              <h3>Real-Time</h3>
+              <p>Threat Detection</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item">
+              <i class="bi bi-cpu"></i>
+              <h3>ML-Based</h3>
+              <p>Behavior Analysis</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item">
+              <i class="bi bi-graph-up"></i>
+              <h3>57</h3>
+              <p>Feature Analysis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="introduction" class="section">
+      <div class="container section-title">
+        <h2>Introduction</h2>
+        <p>Addressing the limitations of traditional malware detection</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12">
+            <div class="feature-card">
+              <i class="bi bi-shield-exclamation"></i>
+              <h4>Research Background</h4>
+              <p>The increasing sophistication of malware, such as zero-day and polymorphic variants, challenges traditional detection methods that rely on static signatures. To address these limitations, this research focuses on developing a machine learning-based malware detection system.</p>
+              <p class="mt-3">By analyzing behavioral features extracted from Portable Executable (PE) files, the system aims to accurately classify malware and benign files in real-time. This approach enhances detection accuracy and adaptability against evolving threats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Gap -->
+    <section id="problem" class="section light-background">
+      <div class="container section-title">
+        <h2>Research Problem & Gap</h2>
+        <p>Identifying challenges in current endpoint security solutions</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="problem-solution-card problem-card">
+              <h4><i class="bi bi-exclamation-triangle-fill"></i> Research Problems</h4>
+              <ul>
+                <li>
+                  <i class="bi bi-x-circle-fill"></i>
+                  <span><strong>Ineffectiveness against modern malware:</strong> Zero-day and polymorphic attacks bypass signature-based tools</span>
+                </li>
+                <li>
+                  <i class="bi bi-x-circle-fill"></i>
+                  <span><strong>Fragmentation of detection and response:</strong> Many tools detect but don't provide real-time, actionable alerts</span>
+                </li>
+                <li>
+                  <i class="bi bi-x-circle-fill"></i>
+                  <span><strong>Lack of lightweight endpoint deployment:</strong> Existing solutions require large, resource-heavy agents</span>
+                </li>
+              </ul>
+              
+              <h4 class="mt-4"><i class="bi bi-search"></i> Research Gap</h4>
+              <p>Existing endpoint security solutions are heavily dependent on static and signature-based detection, which fail against unknown and obfuscated threats. While behavior-based analysis has been proposed, many systems lack effective machine learning integration for real-time classification. Furthermore, limited integration between detection and user-friendly alerting interfaces reduces practical usability.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="problem-solution-card solution-card">
+              <h4><i class="bi bi-lightbulb-fill"></i> Proposed Solution</h4>
+              <ul>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span><strong>Machine Learning Integration:</strong> Behavior-based detection using Decision Tree and Random Forest models</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span><strong>Real-Time Classification:</strong> Accurate malware detection with 99.32% accuracy</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span><strong>Lightweight Backend:</strong> Flask-based system with user-friendly interface</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span><strong>Real-Time Alerts:</strong> Immediate notification mechanism for detected threats</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span><strong>PE File Analysis:</strong> Comprehensive 57-feature behavioral analysis</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Objectives -->
+    <section id="objectives" class="section">
+      <div class="container section-title">
+        <h2>Research Objectives</h2>
+        <p>Key goals driving the endpoint security system development</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12">
+            <div class="feature-card" style="border-left-color: var(--secondary-color);">
+              <i class="bi bi-bullseye"></i>
+              <h4>Specific Objective</h4>
+              <p><strong>To develop a behavior-based malware detection system using machine learning that provides accurate and real-time classification of malware at the endpoint level.</strong></p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row gy-4 mt-4">
+          <div class="col-lg-6 col-md-6">
+            <div class="feature-card">
+              <i class="bi bi-1-circle-fill"></i>
+              <h4>Model Training & Evaluation</h4>
+              <p>To train and evaluate machine learning models (Decision Tree, Random Forest) for malware classification</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6 col-md-6">
+            <div class="feature-card">
+              <i class="bi bi-2-circle-fill"></i>
+              <h4>Performance Comparison</h4>
+              <p>To compare model performances and identify the most accurate and efficient approach</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6 col-md-6">
+            <div class="feature-card">
+              <i class="bi bi-3-circle-fill"></i>
+              <h4>System Development</h4>
+              <p>To develop a lightweight backend (Flask) and frontend interface for malware detection</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6 col-md-6">
+            <div class="feature-card">
+              <i class="bi bi-4-circle-fill"></i>
+              <h4>Alert Mechanism</h4>
+              <p>To implement a real-time alert mechanism for endpoint users upon malware detection</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology -->
+    <section id="methodology" class="section light-background">
+      <div class="container section-title">
+        <h2>Methodology</h2>
+        <p>System architecture and implementation approach</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12">
+            <div class="methodology-flow">
+              <div class="text-center mb-4">
+                <h3 class="text-white"><i class="bi bi-diagram-3 me-3"></i>System Workflow</h3>
+                <p class="text-white opacity-75">End-to-end malware detection and alert system</p>
+              </div>
+              
+              <div class="row text-center">
+                <div class="col-md-3 mb-3">
+                  <div class="flow-step">
+                    <i class="bi bi-file-earmark-binary"></i>
+                    <h5>Data Collection</h5>
+                    <small>PE file features extraction from Microsoft dataset</small>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="flow-step">
+                    <i class="bi bi-diagram-2"></i>
+                    <h5>Preprocessing</h5>
+                    <small>57 features analysis and preparation</small>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="flow-step">
+                    <i class="bi bi-cpu"></i>
+                    <h5>ML Classification</h5>
+                    <small>Random Forest & Decision Tree models</small>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="flow-step">
+                    <i class="bi bi-bell"></i>
+                    <h5>Alert System</h5>
+                    <small>Real-time threat notification</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-12 mt-5">
+            <div class="feature-card">
+              <i class="bi bi-database"></i>
+              <h4>Dataset Information</h4>
+              <p><strong>Source:</strong> Microsoft Malware Classification Challenge (BIG 2015)</p>
+              <p><strong>Content:</strong> Labeled data containing information about malware samples categorized into various families</p>
+              <ul class="mt-3">
+                <li>Bytecode files and assembly-level metadata for detailed analysis</li>
+                <li>PE file structure information for pattern identification</li>
+                <li>Contains approximately 57 features (columns)</li>
+                <li>Dataset: malware.csv from Kaggle</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section">
+      <div class="container section-title">
+        <h2>Results & Achievements</h2>
+        <p>Outstanding performance in malware detection accuracy</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="results-card" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+              <i class="bi bi-diagram-3" style="font-size: 48px; margin-bottom: 15px;"></i>
+              <h3>99.06%</h3>
+              <p>Decision Tree Model Accuracy</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="results-card">
+              <i class="bi bi-tree" style="font-size: 48px; margin-bottom: 15px;"></i>
+              <h3>99.32%</h3>
+              <p>Random Forest Model Accuracy</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row mt-4">
+          <div class="col-lg-12">
+            <div class="feature-card" style="border-left-color: var(--success-color);">
+              <i class="bi bi-trophy"></i>
+              <h4>Key Findings</h4>
+              <p>Both models performed exceptionally well in classifying malware samples. The Random Forest model slightly outperforms the Decision Tree model in terms of accuracy, making it the preferred candidate for further development and deployment in production environments.</p>
+              <p class="mt-3"><strong>These results demonstrate the effectiveness of behavior-based machine learning approaches in detecting sophisticated malware threats that traditional signature-based systems fail to identify.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies -->
+    <section id="technologies" class="section light-background">
+      <div class="container section-title">
+        <h2>Technologies Used</h2>
+        <p>Cutting-edge technology stack powering the detection system</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="tech-card tech-python">
+              <i class="bi bi-code-slash"></i>
+              <h5>Python</h5>
+              <p>Core programming language</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="tech-card tech-flask">
+              <i class="bi bi-lightning-charge"></i>
+              <h5>Flask</h5>
+              <p>Lightweight web framework</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="tech-card tech-ml">
+              <i class="bi bi-cpu"></i>
+              <h5>Machine Learning</h5>
+              <p>Random Forest & Decision Tree</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="tech-card tech-dataset">
+              <i class="bi bi-database"></i>
+              <h5>Dataset</h5>
+              <p>Microsoft Malware Challenge</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="section">
+      <div class="container section-title">
+        <h2>Product Interface</h2>
+        <p>Interactive interface for real-time malware detection</p>
+      </div>
+      <!--
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12">
+            <div class="feature-card text-center">
+              <i class="bi bi-play-circle" style="font-size: 72px;"></i>
+              <h4>Product Interface Demo</h4>
+              <p>The system provides a user-friendly interface for uploading PE files, analyzing behavioral features, and receiving real-time malware detection alerts with detailed classification results.</p>
+            -->
+              <div class="mt-4">
+                <img src="Picture4.png" class="img-fluid rounded shadow" alt="Dashboard Demo" style="max-height: 500px; object-fit: cover; width: 100%;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercialization -->
+    <section id="commercialization" class="section light-background">
+      <div class="container section-title">
+        <h2>Commercialization Plan</h2>
+        <p>Business strategy and market positioning</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <i class="bi bi-people"></i>
+              <h4>Target Market</h4>
+              <p><strong>Primary Customers:</strong></p>
+              <ul>
+                <li>Small and medium-sized businesses (SMBs)</li>
+                <li>Educational institutions</li>
+                <li>IT service providers</li>
+              </ul>
+              <p class="mt-3"><strong>Market Need:</strong> Affordable, lightweight endpoint protection with real-time detection for organizations that cannot afford enterprise-level EDR tools like CrowdStrike or SentinelOne.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <i class="bi bi-currency-dollar"></i>
+              <h4>Revenue Model</h4>
+              <p><strong>Subscription Tiers:</strong></p>
+              <ul>
+                <li><strong>Basic Plan:</strong> Free basic version for single-device protection</li>
+                <li><strong>Pro Plan:</strong> Detection & alerting + support (Monthly/Annual fee)</li>
+                <li><strong>Enterprise Plan:</strong> Custom integration, multi-user console + support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+      <div class="container section-title">
+        <h2>Our Team</h2>
+        <p>Meet the supervisors and researcher behind this project</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4 col-md-6">
+            <div class="supervisor-card">
+              <img src="Picture1.jpg" alt="Mr. Amila Senarathna">
+              <h4>Mr. Amila Senarathna</h4>
+              <span class="role">Supervisor</span>
+              <p>Project Supervisor providing guidance on cybersecurity research and system architecture</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-sm" style="background: var(--accent-color); color: white; padding: 8px 20px; border-radius: 20px;">
+                  <i class="bi bi-linkedin me-1"></i> Connect
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6">
+            <div class="supervisor-card">
+              <img src="Picture2.png" alt="Ms. Shashika Lokuliyana">
+              <h4>Ms. Shashika Lokuliyana</h4>
+              <span class="role">Co-Supervisor</span>
+              <p>Co-Supervisor providing expertise in machine learning and malware analysis</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-sm" style="background: var(--accent-color); color: white; padding: 8px 20px; border-radius: 20px;">
+                  <i class="bi bi-linkedin me-1"></i> Connect
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6">
+            <div class="supervisor-card" style="border: 3px solid var(--secondary-color);">
+              <img src="Picture3.jpg" alt="Kumara K.S">
+              <h4>Kumara K.S</h4>
+              <span class="role">Researcher</span>
+              <p><strong>IT20623722 | 24-25J-336</strong></p>
+              <p>BSc (Hons) in Information Technology specializing in Cybersecurity</p>
+              <div class="mt-3">
+                <a href="#contact" class="btn btn-sm" style="background: var(--secondary-color); color: white; padding: 8px 20px; border-radius: 20px;">
+                  <i class="bi bi-envelope me-1"></i> Contact
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section id="documents" class="section light-background">
+      <div class="container section-title">
+        <h2>Documents & Downloads</h2>
+        <p>Access research documentation and presentation materials</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-file-earmark-pdf" style="font-size: 48px; color: #dc3545; margin-right: 20px;"></i>
+                  <div>
+                    <h4 class="mb-1">Research Paper</h4>
+                    <p class="mb-0 text-muted">Comprehensive research documentation</p>
+                  </div>
+                </div>
+              </div>
+              <p>Complete research paper detailing the behavior-based malware detection system, methodology, implementation, and results.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://mysliit-my.sharepoint.com/:b:/g/personal/it20623722_my_sliit_lk/ESc3o3xnqnpGoBFmeKONmksBoSwfybbAZ2swfs6n4nTIHA?e=TOtWJO" class="btn btn-sm" style="background: var(--secondary-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-eye me-2"></i>View
+                </a>
+                <a href="https://mysliit-my.sharepoint.com/:b:/g/personal/it20623722_my_sliit_lk/ESc3o3xnqnpGoBFmeKONmksBoSwfybbAZ2swfs6n4nTIHA?e=hYPlhk" class="btn btn-sm" style="background: var(--accent-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-download me-2"></i>Download
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-file-earmark-slides" style="font-size: 48px; color: #ff6f00; margin-right: 20px;"></i>
+                  <div>
+                    <h4 class="mb-1">Presentation Slides PP2</h4>
+                    <p class="mb-0 text-muted">Project presentation materials</p>
+                  </div>
+                </div>
+              </div>
+              <p>PowerPoint presentation covering project overview, methodology, system architecture, results, and commercialization plan.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://mysliit-my.sharepoint.com/:p:/g/personal/it20623722_my_sliit_lk/EblC7rh2wOhGtBvt2_AYkxMBcSJSZQpVu2CSuk8w4lVCqg?e=gxrW6t" class="btn btn-sm" style="background: var(--secondary-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-eye me-2"></i>View
+                </a>
+                <a href="https://mysliit-my.sharepoint.com/:p:/g/personal/it20623722_my_sliit_lk/EblC7rh2wOhGtBvt2_AYkxMBcSJSZQpVu2CSuk8w4lVCqg?e=gxrW6t" class="btn btn-sm" style="background: var(--accent-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-download me-2"></i>Download
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-file-earmark-code" style="font-size: 48px; color: #3498db; margin-right: 20px;"></i>
+                  <div>
+                    <h4 class="mb-1">Final Presentation Slides</h4>
+                    <p class="mb-0 text-muted">System implementation guide</p>
+                  </div>
+                </div>
+              </div>
+              <p>Detailed technical documentation including system architecture, API references, and deployment instructions.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://mysliit-my.sharepoint.com/:p:/g/personal/it20623722_my_sliit_lk/Ecr6o-bBwcFBjwyFHtrUi6MBYLBqZ5Ml7VgLShELUW1PFQ?e=sXqEqD" class="btn btn-sm" style="background: var(--secondary-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-eye me-2"></i>View
+                </a>
+                <a href="https://mysliit-my.sharepoint.com/:p:/g/personal/it20623722_my_sliit_lk/Ecr6o-bBwcFBjwyFHtrUi6MBYLBqZ5Ml7VgLShELUW1PFQ?e=sXqEqD" class="btn btn-sm" style="background: var(--accent-color); color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-download me-2"></i>Download
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="feature-card">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-github" style="font-size: 48px; color: #24292e; margin-right: 20px;"></i>
+                  <div>
+                    <h4 class="mb-1">Source Code</h4>
+                    <p class="mb-0 text-muted">GitHub repository</p>
+                  </div>
+                </div>
+              </div>
+              <p>Access the complete source code, datasets, and implementation files on GitHub for reproduction and further development.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://github.com/isuru1026/Comprehensive-Endpoint-Security-System.git" class="btn btn-sm" style="background: #24292e; color: white; padding: 10px 25px; border-radius: 25px;">
+                  <i class="bi bi-github me-2"></i>View Repository
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!--<div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="feature-card text-center" style="background: linear-gradient(135deg, var(--accent-color) 0%, #2980b9 100%); color: white;">
+              <i class="bi bi-journal-bookmark" style="color: white; font-size: 56px;"></i>
+              <h4 style="color: white;">References</h4>
+              <div class="text-start mt-4">
+                <ul style="list-style: none; padding: 0;">
+                  <li class="mb-3">
+                    <i class="bi bi-bookmark-check me-2"></i>
+                    <strong>Symantec Corporation (2023).</strong> The State of Endpoint Security. Retrieved from Symantec.com
+                  </li>
+                  <li class="mb-3">
+                    <i class="bi bi-bookmark-check me-2"></i>
+                    <strong>Peterson, M. (2022).</strong> "The Importance of Comprehensive Endpoint Security in a Zero Trust World." Cybersecurity Insiders.
+                  </li>
+                  <li class="mb-3">
+                    <i class="bi bi-bookmark-check me-2"></i>
+                    <strong>NIST (2021).</strong> NIST SP 800-53 Rev 5: Security and Privacy Controls for Information Systems and Organizations.
+                  </li>
+                  <li class="mb-3">
+                    <i class="bi bi-bookmark-check me-2"></i>
+                    <strong>Lee, J. (2023).</strong> "Developing a Framework for Integrated Endpoint Protection in Corporate Networks." Master's thesis, MIT.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+    
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+      <div class="container section-title">
+        <h2>Contact Information</h2>
+        <p>Get in touch for collaboration or inquiries</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <div class="info-item">
+              <i class="bi bi-geo-alt"></i>
+              <div>
+                <h3>Location</h3>
+                <p>Sri Lanka Institute of Information Technology<br>Malabe, Sri Lanka</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4">
+            <div class="info-item">
+              <i class="bi bi-envelope"></i>
+              <div>
+                <h3>Email</h3>
+                <p>it20623722@my.sliit.lk<br>kumara.k@research.sliit.lk</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4">
+            <div class="info-item">
+              <i class="bi bi-phone"></i>
+              <div>
+                <h3>Call</h3>
+                <p>+94 XX XXX XXXX<br>Available Mon-Fri 9am-5pm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="php-email-form">
+              <div class="row gy-4">
+                <div class="col-md-6">
+                  <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="col-md-12">
+                  <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                </div>
+                <div class="col-md-12">
+                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                </div>
+                <div class="col-md-12 text-center">
+                  <button type="submit">Send Message</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright 2024-2025</span> <strong class="px-1">Endpoint Security Research</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Developed by <a href="#team">Kumara K.S</a> | BSc (Hons) IT - Cybersecurity
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Scroll Top Button
+    const scrollTop = document.querySelector('.scroll-top');
+    
+    function toggleScrollTop() {
+      if (scrollTop) {
+        window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+      }
+    }
+    
+    scrollTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    window.addEventListener('load', toggleScrollTop);
+    document.addEventListener('scroll', toggleScrollTop);
+    
+    // Mobile Navigation
+    const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+    const navmenu = document.querySelector('#navmenu');
+    
+    if (mobileNavToggle) {
+      mobileNavToggle.addEventListener('click', function(e) {
+        navmenu.classList.toggle('mobile-nav-active');
+        this.classList.toggle('bi-list');
+        this.classList.toggle('bi-x');
+      });
+    }
+    
+    // Close mobile nav on link click
+    document.querySelectorAll('#navmenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navmenu.classList.contains('mobile-nav-active')) {
+          navmenu.classList.remove('mobile-nav-active');
+          mobileNavToggle.classList.toggle('bi-list');
+          mobileNavToggle.classList.toggle('bi-x');
+        }
+      });
+    });
+    
+    // Dropdown toggle for mobile
+    document.querySelectorAll('.navmenu .dropdown > a').forEach(dropdownToggle => {
+      dropdownToggle.addEventListener('click', function(e) {
+        if (navmenu.classList.contains('mobile-nav-active')) {
+          e.preventDefault();
+          this.parentNode.classList.toggle('dropdown-active');
+        }
+      });
+    });
+    
+    // Active navigation on scroll
+    let navLinks = document.querySelectorAll('#navmenu a');
+    
+    function navHighlighter() {
+      let scrollY = window.pageYOffset;
+      
+      navLinks.forEach(link => {
+        if (!link.hash) return;
+        let section = document.querySelector(link.hash);
+        if (!section) return;
+        
+        let sectionTop = section.offsetTop - 100;
+        let sectionBottom = sectionTop + section.offsetHeight;
+        
+        if (scrollY >= sectionTop && scrollY < sectionBottom) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', navHighlighter);
+    window.addEventListener('load', navHighlighter);
+  </script>
+
+</body>
+</html>
